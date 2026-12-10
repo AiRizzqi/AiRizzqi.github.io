@@ -1,6 +1,28 @@
 # Portofolio Sains Data — Bahrur Rizqi
 
-Situs portofolio statis menggunakan **Astro** dan **CSS murni** (tanpa framework UI, tanpa JavaScript di sisi klien, serta font lokal via `@fontsource`). Seluruh konten berada di folder `content/`.
+Situs portofolio statis menggunakan **Astro** dan **CSS murni** (tanpa framework UI, tanpa JavaScript di sisi klien, serta font lokal via `@fontsource`). Seluruh konten proyek dan profil disimpan di folder `content/` agar mudah diperbarui kapan saja.
+
+- **Alamat situs (GitHub Pages):** `https://airizzqi.github.io/`
+- **Kontrak desain & token visual:** [`DESIGN.md`](./DESIGN.md)
+
+## Struktur Folder
+
+```text
+├── .github/workflows/deploy.yml   # Build & deploy otomatis ke GitHub Pages
+├── content/
+│   ├── profile.json               # Nama, afiliasi, bio, foto, dan tautan kontak
+│   └── projects/*.md              # 1 file Markdown = 1 proyek
+├── public/images/
+│   ├── Image.jpeg                 # Foto profil
+│   └── proyek/                    # Grafik atau gambar hasil proyek
+├── src/
+│   ├── content.config.ts          # Skema validasi koleksi proyek
+│   ├── layouts/BaseLayout.astro   # Navigasi, container 65ch, footer
+│   ├── styles/global.css          # Token warna (light & dark mode sistem)
+│   └── pages/                     # Beranda, Proyek, Detail Proyek, Kontak
+├── DESIGN.md                      # Panduan sistem desain antarhalaman
+└── astro.config.mjs
+```
 
 ## Menjalankan di Lokal
 
@@ -53,15 +75,15 @@ Sebutkan angka metrik evaluasi dan temuan utama.
 
 ### Catatan Field Frontmatter
 - `featured: true` menampilkan proyek di Beranda (maksimal 3 proyek teratas berdasarkan `order` terkecil lalu `year` terbaru).
-- `resultImage`: taruh gambar atau grafik hasil ke `public/images/proyek/`, lalu isi path-nya (mis. `"/images/proyek/grafik.png"`). Jika dikosongkan (`""`), halaman detail menampilkan ruang placeholder yang siap diisi.
+- `resultImage`: taruh gambar atau grafik hasil ke `public/images/proyek/`, lalu isi path-nya (mis. `"/images/proyek/grafik.png"`). Jika dikosongkan (`""`), blok gambar tidak ditampilkan di halaman detail.
 
-## Cara Mengganti Profil & Menambah Foto
+## Cara Mengganti Profil & Foto
 
-1. Taruh foto profil asli ke `public/images/profil.jpg`.
-2. Buka `content/profile.json`, isi `"photo": "/images/profil.jpg"`, dan lengkapi field `"bio"`.
+1. Taruh foto profil ke `public/images/` (saat ini memakai `/images/Image.jpeg`).
+2. Perbarui `photo`, `bio`, atau tautan kontak di [`content/profile.json`](./content/profile.json).
 
 ## Deploy ke GitHub Pages
 
-1. Push repositori ini ke GitHub pada branch `main`.
-2. Buka **Settings → Pages** di repositori GitHub Anda, lalu ubah **Source** menjadi **GitHub Actions**.
-3. Workflow di `.github/workflows/deploy.yml` otomatis membangun situs ke folder `dist/` dan menyesuaikan `ASTRO_BASE` baik untuk repositori root (`AiRizzqi.github.io`) maupun sub-repositori (`AiRizzqi.github.io/<nama-repo>`).
+1. Push perubahan ke branch `main`.
+2. Pastikan **Settings → Pages → Build and deployment → Source** disetel ke **GitHub Actions**.
+3. Workflow di [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) otomatis menjalankan `npm run build` ke folder `dist/` dan menyesuaikan `ASTRO_BASE` baik untuk repositori root (`AiRizzqi.github.io`) maupun sub-repositori (`AiRizzqi.github.io/<nama-repo>`).
