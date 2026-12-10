@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactList from '../components/ContactList.astro';
+import profile from '../../content/profile.json';
+---
+
+<BaseLayout
+  title={`Kontak — ${profile.name}`}
+  description={`Tautan kontak ${profile.name} melalui email, GitHub, dan LinkedIn.`}
+>
+  <h1>Kontak</h1>
+  <p>
+    Terbuka untuk diskusi proyek Sains Data, riset mahasiswa, maupun tim kompetisi.
+  </p>
+
+  <ContactList />
+</BaseLayout>

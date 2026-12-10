@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import profile from '../../../content/profile.json';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, year, summary, method, resultMetric, repoUrl, resultImage, resultCaption } = project.data;
+---
+
+<BaseLayout title={`${title} — ${profile.name}`} description={summary}>
+  <p class="back-link">
+    <a href={withBase('/proyek/')}>Kembali ke daftar proyek</a>
+  </p>
+
+  <article>
+    <h1>{title}</h1>
+    <p>{summary}</p>
+
+    <dl class="project-meta">
+      <dt>Tahun</dt>
+      <dd>{year}</dd>
+      {method && (
+        <>
+          <dt>Metode</dt>
+          <dd>{method}</dd>
+        </>
+      )}
+      {resultMetric && (
+        <>
+          <dt>Hasil</dt>
+          <dd class="metric-note">{resultMetric}</dd>
+        </>
+      )}
+      {repoUrl && (
+        <>
+          <dt>Repositori</dt>
+          <dd>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer">{repoUrl}</a>
+          </dd>
+        </>
+      )}
+    </dl>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {resultImage && (
+      <figure class="result-figure">
+        <img
+          src={resultImage.startsWith('http') ? resultImage : withBase(resultImage)}
+          alt={resultCaption || title}
+          loading="lazy"
+        />
+        {resultCaption && <figcaption>{resultCaption}</figcaption>}
+      </figure>
+    )}
+  </article>
+</BaseLayout>

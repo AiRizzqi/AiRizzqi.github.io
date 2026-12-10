@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectList from '../components/ProjectList.astro';
+import ContactList from '../components/ContactList.astro';
+import profile from '../../content/profile.json';
+import { withBase } from '../utils/paths';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year)
+  .slice(0, 3);
+---
+
+<BaseLayout title={`${profile.name} — Portofolio Sains Data`}>
+  <section class="intro" aria-label="Perkenalan">
+    {profile.photo ? (
+      <img
+        class="avatar"
+        src={profile.photo.startsWith('http') ? profile.photo : withBase(profile.photo)}
+        alt={profile.photoAlt}
+        width="84"
+        height="84"
+      />
+    ) : (
+      <div class="avatar-slot" role="img" aria-label="[ISI: Foto profil asli]">
+        [ISI: Foto profil]
+      </div>
+    )}
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="intro-affiliation">{profile.affiliation}</p>
+      <p class="intro-bio">{profile.bio}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-proyek-pilihan">
+    <h2 id="judul-proyek-pilihan">Proyek Pilihan</h2>
+    <ProjectList projects={featuredProjects} />
+    <p class="section-more">
+      <a href={withBase('/proyek/')}>Lihat semua proyek ({allProjects.length})</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="judul-kontak-ringkas">
+    <h2 id="judul-kontak-ringkas">Kontak</h2>
+    <ContactList />
+  </section>
+</BaseLayout>

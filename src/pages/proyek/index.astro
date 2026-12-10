@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import profile from '../../../content/profile.json';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title={`Proyek — ${profile.name}`}
+  description={`Daftar proyek analisis data dan pemodelan oleh ${profile.name}.`}
+>
+  <h1>Proyek</h1>
+  <p class="muted">
+    Catatan pengerjaan proyek Sains Data, mulai dari perumusan masalah, data, metode, hingga evaluasi hasil.
+  </p>
+  <ProjectList projects={allProjects} />
+</BaseLayout>

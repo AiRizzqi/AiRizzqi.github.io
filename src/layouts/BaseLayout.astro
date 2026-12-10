@@ -1,0 +1,75 @@
+---
+import '@fontsource/literata/600.css';
+import '@fontsource/literata/700.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import profile from '../../content/profile.json';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = profile.bio } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Beranda', href: withBase('/') },
+  { label: 'Proyek', href: withBase('/proyek/') },
+  { label: 'Kontak', href: withBase('/kontak/') },
+];
+
+function isCurrent(href: string): boolean {
+  const home = withBase('/');
+  if (href === home) {
+    return currentPath === home || currentPath === home.replace(/\/$/, '');
+  }
+  return currentPath.startsWith(href);
+}
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lompat ke konten</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-brand" href={withBase('/')}>{profile.name}</a>
+        <nav class="site-nav" aria-label="Navigasi utama">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main id="konten-utama">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>{profile.name}, Sains Data ITS</span>
+        <div class="footer-links">
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
