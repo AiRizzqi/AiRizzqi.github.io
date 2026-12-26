@@ -11,10 +11,12 @@ Situs portofolio statis menggunakan **Astro** dan **CSS murni** (tanpa framework
 ├── .github/workflows/deploy.yml   # Build & deploy otomatis ke GitHub Pages
 ├── content/
 │   ├── profile.json               # Nama, afiliasi, bio, foto, dan tautan kontak
+│   ├── certificates.json          # Daftar sertifikat untuk galeri geser horizontal
 │   └── projects/*.md              # 1 file Markdown = 1 proyek
 ├── public/images/
 │   ├── Image.jpeg                 # Foto profil
-│   └── proyek/                    # Grafik atau gambar hasil proyek
+│   ├── proyek/                    # Grafik atau gambar hasil proyek
+│   └── sertifikat/                # Gambar sertifikat (.webp / .png / .jpg)
 ├── src/
 │   ├── content.config.ts          # Skema validasi koleksi proyek
 │   ├── layouts/BaseLayout.astro   # Navigasi, container 65ch, footer
@@ -77,6 +79,11 @@ Sebutkan angka metrik evaluasi dan temuan utama.
 ### Catatan Field Frontmatter
 - `featured: true` menampilkan proyek di Beranda (maksimal 3 proyek teratas berdasarkan `order` terkecil lalu `year` terbaru).
 - `resultImage`: taruh gambar atau grafik hasil ke `public/images/proyek/`, lalu isi path-nya (mis. `"/images/proyek/grafik.png"`). Jika dikosongkan (`""`), blok gambar tidak ditampilkan di halaman detail.
+
+## Cara Menambah Sertifikat
+
+1. Simpan gambar sertifikat (disarankan `.webp` atau `.jpg`) ke `public/images/sertifikat/`.
+2. Tambahkan satu entri objek baru (`title`, `issuer`, `date`, `image`, `alt`, `caption`) ke [`content/certificates.json`](./content/certificates.json).
 
 ## Cara Mengganti Profil & Foto
 

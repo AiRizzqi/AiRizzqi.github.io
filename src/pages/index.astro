@@ -2,8 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectList from '../components/ProjectList.astro';
+import CertificateCarousel from '../components/CertificateCarousel.astro';
 import ContactList from '../components/ContactList.astro';
 import profile from '../../content/profile.json';
+import certificates from '../../content/certificates.json';
 import { withBase } from '../utils/paths';
 
 const allProjects = await getCollection('projects');
@@ -41,6 +43,10 @@ const featuredProjects = allProjects
     <p class="section-more">
       <a href={withBase('/proyek/')}>Lihat semua proyek ({allProjects.length})</a>
     </p>
+  </section>
+
+  <section aria-labelledby="judul-sertifikat">
+    <CertificateCarousel certificates={certificates} />
   </section>
 
   <section aria-labelledby="judul-kontak-ringkas">

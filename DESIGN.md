@@ -67,7 +67,7 @@ Portofolio personal milik Bahrur Rizqi, mahasiswa Sains Data Institut Teknologi 
 
 ## Shapes
 
-- Sudut tegas hingga kecil: `0px` pada garis pemisah daftar, `4px` pada bingkai grafik/kode dan tombol fokus, `50%` (atau `6px`) untuk bingkai foto profil persegi.
+- Sudut tegas hingga kecil: `0px` pada garis pemisah daftar, `4px` pada bingkai grafik/kode, kartu sertifikat geser horizontal, dan tombol fokus, `50%` (atau `6px`) untuk bingkai foto profil persegi.
 
 ## Do's and Don'ts
 

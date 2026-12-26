@@ -1,0 +1,125 @@
+---
+import { withBase } from '../utils/paths';
+
+export interface CertificateItem {
+  title: string;
+  issuer: string;
+  date: string;
+  image: string;
+  alt: string;
+  caption: string;
+}
+
+interface Props {
+  certificates: CertificateItem[];
+}
+
+const { certificates } = Astro.props;
+---
+
+<div class="cert-section" data-cert-carousel>
+  <div class="cert-header">
+    <h2 id="judul-sertifikat">Sertifikat</h2>
+    <div class="cert-controls">
+      <span class="cert-counter" aria-live="polite" data-cert-counter>
+        1 / {certificates.length}
+      </span>
+      <button
+        type="button"
+        class="cert-btn"
+        data-cert-prev
+        aria-label="Sertifikat sebelumnya"
+        disabled
+      >
+        Sebelumnya
+      </button>
+      <button
+        type="button"
+        class="cert-btn"
+        data-cert-next
+        aria-label="Sertifikat berikutnya"
+      >
+        Berikutnya
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="cert-track"
+    tabindex="0"
+    role="region"
+    aria-label="Daftar sertifikat dapat digeser kanan dan kiri"
+    data-cert-track
+  >
+    {certificates.map((cert) => (
+      <figure class="cert-slide">
+        <div class="cert-media">
+          <img
+            src={cert.image.startsWith('http') ? cert.image : withBase(cert.image)}
+            alt={cert.alt}
+            width="1280"
+            height="905"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="cert-caption">
+          <div class="cert-title">{cert.title}</div>
+          <div class="cert-meta">
+            <span>{cert.issuer}</span>
+            <span>{cert.date}</span>
+          </div>
+          <p class="cert-desc">{cert.caption}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-cert-carousel]');
+    if (!root) return;
+    const track = root.querySelector('[data-cert-track]');
+    const prevBtn = root.querySelector('[data-cert-prev]');
+    const nextBtn = root.querySelector('[data-cert-next]');
+    const counter = root.querySelector('[data-cert-counter]');
+    const slides = Array.from(root.querySelectorAll('.cert-slide'));
+    if (!track || slides.length === 0) return;
+
+    function getStepWidth() {
+      if (slides.length > 1) {
+        return slides[1].offsetLeft - slides[0].offsetLeft;
+      }
+      return slides[0].offsetWidth;
+    }
+
+    function updateState() {
+      const step = Math.max(1, getStepWidth());
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const index = Math.min(
+        slides.length - 1,
+        Math.max(0, Math.round(track.scrollLeft / step))
+      );
+      if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+      if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      track.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      track.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+    });
+
+    let rafId = 0;
+    track.addEventListener('scroll', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateState);
+    }, { passive: true });
+
+    window.addEventListener('resize', updateState, { passive: true });
+    updateState();
+  })();
+</script>
