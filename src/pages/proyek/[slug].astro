@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, year, summary, method, resultMetric, repoUrl, resultImage, resultCaption } = project.data;
+const { title, year, summary, method, resultMetric, repoUrl, demoUrl, resultImage, resultCaption } = project.data;
 ---
 
 <BaseLayout title={`${title} — ${profile.name}`} description={summary}>
@@ -46,6 +46,14 @@ const { title, year, summary, method, resultMetric, repoUrl, resultImage, result
           <dt>Repositori</dt>
           <dd>
             <a href={repoUrl} target="_blank" rel="noopener noreferrer">{repoUrl}</a>
+          </dd>
+        </>
+      )}
+      {demoUrl && (
+        <>
+          <dt>Demo</dt>
+          <dd>
+            <a href={demoUrl} target="_blank" rel="noopener noreferrer">{demoUrl}</a>
           </dd>
         </>
       )}

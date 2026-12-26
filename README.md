@@ -52,6 +52,7 @@ resultMetric: "RMSE 12,4 m³/s (turun 18% dari baseline)"
 featured: true
 order: 1
 repoUrl: "https://github.com/AiRizzqi/nama-repo"
+demoUrl: "https://..." # opsional
 resultImage: "/images/proyek/prediksi-banjir.png"
 resultCaption: "Perbandingan debit aktual vs prediksi pada data uji 60 hari."
 ---

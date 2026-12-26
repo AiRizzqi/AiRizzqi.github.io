@@ -5,7 +5,7 @@ summary: "Proyek tim untuk Final Project Struktur Data & Algoritma: pembersihan 
 method: "Python (Pandas, TMDB API Paralel), Merge/Quick/Counting Sort, KMP & Trie"
 resultMetric: "8.793 baris bersih (0 null) & 8.499 poster valid (96,66%)"
 featured: false
-order: 5
+order: 6
 repoUrl: "https://github.com/efanmenuliskode/FP-PSDA"
 resultImage: ""
 resultCaption: ""

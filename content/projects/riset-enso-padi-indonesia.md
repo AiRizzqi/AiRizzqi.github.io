@@ -5,7 +5,7 @@ summary: "Katalog 22 dataset resmi dan rancangan pipeline analitik (CCF, regresi
 method: "Kajian Literatur, Desain Pipeline Statistik (CCF, Lag OLS, K-Means)"
 resultMetric: "22 sumber data terkurasi + pipeline 20 hari untuk kompetisi SIC"
 featured: false
-order: 7
+order: 9
 repoUrl: "https://github.com/AiRizzqi/enso_padi_38_provinsi_indonesia"
 resultImage: ""
 resultCaption: ""

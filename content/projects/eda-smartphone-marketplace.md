@@ -5,7 +5,7 @@ summary: "Analisis data marketplace smartphone (Jan–Mei 2020) di Minitab yang 
 method: "Minitab, Korelasi Pearson (CI 95%), Boxplot & Probability Plot"
 resultMetric: "Daily View–Daily Sold r = 0,538; Official Store rata-rata 2,91 unit/hari"
 featured: false
-order: 6
+order: 7
 repoUrl: "https://github.com/AiRizzqi/eda-smartphone-marketplace"
 resultImage: "/images/proyek/smartphone-matrix-plot.png"
 resultCaption: "Matrix plot dan korelasi Pearson (CI 95%) antarvariabel harga, stok, tayangan harian, penjualan, dan ulasan."

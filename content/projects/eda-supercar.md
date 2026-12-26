@@ -5,7 +5,7 @@ summary: "EDA pada 1.007 entri supercar (719 unik) untuk memetakan korelasi tena
 method: "Python (Pandas, NumPy, Matplotlib, Seaborn), Deteksi Outlier IQR"
 resultMetric: "Horsepower–Torque r = 0,94; Horsepower–Price r = 0,72"
 featured: false
-order: 4
+order: 5
 repoUrl: "https://github.com/AiRizzqi/EDA-Supercar"
 resultImage: "/images/proyek/eda-supercar-heatmap.png"
 resultCaption: "Matriks korelasi Pearson antarvariabel numerik supercar setelah pembersihan data (n = 719)."
